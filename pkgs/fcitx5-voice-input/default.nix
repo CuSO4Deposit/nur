@@ -18,7 +18,7 @@
   onnxruntime,
   libarchive,
   qt6Packages,
-  sherpa-onnx,
+  sherpa-onnx ? null,
   nix-update-script,
   # Upstream defaults ENABLE_SHERPA_ONNX=ON. The default NUR attribute builds
   # cloud-only (option b) to keep the closure small; use the -with-sherpa
@@ -75,6 +75,7 @@ let
   '';
 in
 assert !withGui || withSherpa;
+assert !withSherpa || sherpa-onnx != null;
 stdenv.mkDerivation (finalAttrs: {
   pname = "fcitx5-voice-input";
   version = "0.8.0";
@@ -82,7 +83,9 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "devcxl";
     repo = "fcitx5-voice-input";
-    tag = "v${finalAttrs.version}";
+    # A tag name works as `rev`, and older fetchFromGitHub releases (still used
+    # by the stable branches) have no `tag` argument at all.
+    rev = "v${finalAttrs.version}";
     hash = "sha256-bgpmJz0wEnzY0QgTkguWzZk8zE315/tQLOwKyYw0ys8=";
   };
 
