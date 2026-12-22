@@ -16,7 +16,6 @@
   modules = import ./modules; # NixOS modules
   overlays = import ./overlays; # nixpkgs overlays
 
-  example-package = pkgs.callPackage ./pkgs/example-package { };
   fcitx5-voice-input = pkgs.callPackage ./pkgs/fcitx5-voice-input { };
   ncm-cli = pkgs.callPackage ./pkgs/ncm-cli { };
   racket-language-server = pkgs.callPackage ./pkgs/racket-language-server { };
