@@ -16,6 +16,7 @@ writeShellApplication {
   text = builtins.readFile ./scrcpy-connect.sh;
   meta = {
     description = "Connect to an Android phone over USB or WiFi and start scrcpy";
+    homepage = "https://github.com/CuSO4Deposit/nur";
     mainProgram = "scrcpy-connect";
     license = lib.licenses.mit;
     platforms = lib.platforms.linux;
