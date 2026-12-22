@@ -42,7 +42,7 @@ i18n.inputMethod = {
   enable = true;
   type = "fcitx5";
   fcitx5.addons = [
-    inputs.nur.packages.${pkgs.system}.fcitx5-voice-input
+    inputs.nur.legacyPackages.${pkgs.system}.repos.CuSO4Deposit.fcitx5-voice-input
   ];
 };
 ```
